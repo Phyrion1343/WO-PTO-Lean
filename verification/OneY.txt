@@ -1,0 +1,3 @@
+'OneY.PairPTO.ACA.Second.oneY_pto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.PairPTO.ACA.Second.strict_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.PairPTO.ACA.Second.oneY_strong_pto' depends on axioms: [propext, Classical.choice, Quot.sound]

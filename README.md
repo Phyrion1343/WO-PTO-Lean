@@ -1,0 +1,55 @@
+# Proof-theoretic ordinals of TBMS, 1-Y and ω-Y
+
+[简体中文](README.zh-CN.md) · [Combined theorems](OrdinalPTO.lean) · [Verification](verification/README.md)
+
+This Lean 4 project computes the WO proof-theoretic ordinals of four extensions of ACA₀. Two different axiom schemes yield the order type of 1-Y. The other two yield the order types of ordinary self-iterated TBMS and weak-magma ω-Y without extraction.
+
+The [comparison theorem](OrdinalPTO.lean#L33) places the generated orders in a single chain.
+
+$$
+\operatorname{otp}(0\text{-Y}) = \operatorname{otp}(\mathrm{BMS})
+< \operatorname{otp}(\mathrm{TBMS})
+< \operatorname{otp}(1\text{-Y})
+< \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
+$$
+
+## Exact results
+
+The [combined equality theorem](OrdinalPTO.lean#L16) and its [stronger WO convention](OrdinalPTO.lean#L24) use the same four external schemes. Each row gives the axioms added to the common base.
+
+| Generated order | Additional axioms | Lean theorem |
+| --- | --- | --- |
+| TBMS | Finite towers of reflection with static levels, one sentence for each positive depth | [`exact_wo_pto`](TBMS/PTO.lean#L19) |
+| 1-Y | Root-indexed reflection pairs | [`oneY_pto`, first conjunct](OneYTruth/ACA.lean#L22) |
+| 1-Y | Geometric descent | [`oneY_pto`, second conjunct](OneYTruth/ACA.lean#L22) |
+| Weak ω-Y | Finite-band reflection over all finite key lengths | [`omega_exact`](OneYTruth/OmegaPTO.lean#L30) |
+
+For **TBMS**, the order type is also the supremum of the finite fair iterates starting at ω and the [least strict closure point above ω](TBMS/PTO.lean#L51).
+
+For **weak ω-Y**, the [strict descendants of each seed](OneYTruth/OmegaPTO.lean#L24) `[1,D+2]` for D ≥ 1 have the WO-PTO of the scheme with key length D−1. In particular, the [rank of `[1,4]`](OneYTruth/OmegaPTO.lean#L40) is the entire order type of 1-Y. The last strict inequality in the comparison follows because this seed belongs to the generated ω-Y order.
+
+## Build and verify
+
+Use Lean **4.33.1** via the pinned [toolchain](lean-toolchain). Clone this repository and run the following from its root.
+
+```sh
+lake exe cache get
+lake build
+lake env lean OrdinalPTO.lean
+lake env lean --run Replay.lean --local OrdinalPTO
+```
+
+The first command fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA` or `lake build OneYTruth.OmegaPTO`.
+
+## What the equalities mean
+
+[WO-PTO](OneYTruth/PairPTO.lean#L95) is the supremum of the order types of genuine [computable well-orders](OneYTruth/PairPTO/Presentation.lean) for which the theory proves the WO sentence about the same program. The [base calculus](OneYTruth/ACA/Derived.lean#L19) is a two-sorted presentation of ACA₀ with program relation symbols. Its WO sentence expresses induction over sets. The [strong convention](OneYTruth/ACA/Strong.lean#L20) also requires internal proofs of total Boolean comparison and strict linearity.
+
+The schemes are indexed externally. The proofs establish equalities of suprema. Eliminating auxiliary true arithmetic can change the program while preserving a lower bound on its order type. The results do not assert a fixed-program equivalence in ACA₀ for every fragment, a formal conservativity translation to a different calculus, or an identification with Z₂ or Z₃.
+
+## Sources and credit
+
+This project builds on the [0-Y](https://github.com/Phyrion1343/0Y-Well-Ordering-Lean), [1-Y](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean) and [ω-Y](https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean) formalizations. See [the dependency manifest](lake-manifest.json) for the pinned revisions of [YesMetaZFC](https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean), [lean-constructible-universe](https://github.com/05-02-07/lean-constructible-universe) and [Mathlib](https://github.com/leanprover-community/mathlib4).
+
+Phyrion1343 maintains the project. OpenAI Codex provided substantial assistance with the proofs, Lean implementation, verification and documentation. Project sources are licensed under [Apache 2.0](LICENSE). External dependencies retain their own terms.
+

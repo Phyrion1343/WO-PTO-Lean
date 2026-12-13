@@ -1,0 +1,37 @@
+import OmegaY.Expansion.LoopInvariant
+
+/-! Soundness invariants for actual successful loops. A failing body is
+allowed; no success premise is manufactured for an unreachable state. -/
+
+namespace OmegaY.Expansion
+
+theorem bind_success_witness {α β : Type} {action : Result α} {next : α → Result β} {result : β}
+    (h : (action >>= next) = .ok result) :
+    ∃ value, action = .ok value ∧ next value = .ok result := by
+  cases action with
+  | error e => cases h
+  | ok value => exact ⟨value, rfl, h⟩
+
+theorem forIn_invariant_of_success {α β : Type} (xs : List α) (initial : β)
+    (body : α → β → Result (ForInStep β)) (post : β → Prop) (hInit : post initial)
+    (hBody : ∀ item ∈ xs, ∀ state, post state → ∀ step,
+      body item state = .ok step → StepInvariant post step)
+    {result : β} (hRun : (forIn xs initial body : Result β) = .ok result) : post result := by
+  induction xs generalizing initial with
+  | nil =>
+    have he : initial = result := Except.ok.inj hRun
+    exact he ▸ hInit
+  | cons item rest ih =>
+    rw [List.forIn_cons] at hRun
+    obtain ⟨step, hStep, hAfter⟩ := bind_success_witness hRun
+    have hPost := hBody item (by simp) initial hInit step hStep
+    cases step with
+    | done state =>
+      have he : state = result := Except.ok.inj hAfter
+      exact he ▸ hPost
+    | yield state =>
+      exact ih state hPost (fun item hi => hBody item (by simp [hi])) hAfter
+
+end OmegaY.Expansion
+
+#print axioms OmegaY.Expansion.forIn_invariant_of_success
