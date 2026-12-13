@@ -1,8 +1,8 @@
-# Proof-theoretic ordinals of TBMS, 1-Y and ω-Y
+# WO proof-theoretic ordinals in Lean
 
 [简体中文](README.zh-CN.md) · [Combined theorems](OrdinalPTO.lean) · [Verification](verification/README.md)
 
-This Lean 4 project computes the WO proof-theoretic ordinals of four extensions of ACA₀. Two different axiom schemes yield the order type of 1-Y. The other two yield the order types of ordinary self-iterated TBMS and weak-magma ω-Y without extraction.
+This project formalizes exact proof-theoretic ordinals in Lean 4. Each entry connects a generated notation system to a theory through the supremum of the order types of its provably well-ordered computable relations.
 
 The [comparison theorem](OrdinalPTO.lean#L33) places the generated orders in a single chain.
 
@@ -14,6 +14,8 @@ $$
 $$
 
 ## Exact results
+
+The current collection covers ordinary self-iterated TBMS, two calibrations of 1-Y, and weak-magma ω-Y without extraction.
 
 The [combined equality theorem](OrdinalPTO.lean#L16) and its [stronger WO convention](OrdinalPTO.lean#L24) use the same four external schemes. Each row gives the axioms added to the common base.
 
@@ -30,16 +32,18 @@ For **weak ω-Y**, the [strict descendants of each seed](OneYTruth/OmegaPTO.lean
 
 ## Build and verify
 
-Use Lean **4.33.1** via the pinned [toolchain](lean-toolchain). Clone this repository and run the following from its root.
+Use Lean **4.33.1** via the pinned [toolchain](lean-toolchain).
 
 ```sh
+git clone https://github.com/Phyrion1343/WO-PTO-Lean.git
+cd WO-PTO-Lean
 lake exe cache get
 lake build
 lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-The first command fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA` or `lake build OneYTruth.OmegaPTO`.
+`lake exe cache get` fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA` or `lake build OneYTruth.OmegaPTO`.
 
 ## What the equalities mean
 

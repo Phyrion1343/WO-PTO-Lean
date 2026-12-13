@@ -1,8 +1,8 @@
-# TBMS、1-Y 与 ω-Y 的证明论序数
+# WO 证明论序数的 Lean 形式化
 
 [English](README.md) · [统一定理](OrdinalPTO.lean) · [核验记录](verification/README.md)
 
-本仓库用 Lean 4 证明四种 ACA₀ 扩张的精确 WO-PTO。两种不同的公理模式都得到 1-Y 的序型，另外两种分别得到普通自迭代行高 TBMS 和无提取的弱岩浆 ω-Y 的序型。
+本仓库用 Lean 4 研究序数记号系统与形式理论之间的对应。每项精确等式都把一个生成序的序型与相应理论能证明良序的可计算关系的序型上确界联系起来。
 
 [统一比较定理](OrdinalPTO.lean#L33) 直接使用各系统的生成序，得到
 
@@ -14,6 +14,8 @@ $$
 $$
 
 ## 精确等式
+
+目前收录普通自迭代行高 TBMS、1-Y 的两种公理模式，以及无提取的弱岩浆 ω-Y。
 
 [主定理](OrdinalPTO.lean#L16) 和[加强 WO 要求的版本](OrdinalPTO.lean#L24) 给出相同的四个等号。下表列出在共同基底上加入的外部公理模式。
 
@@ -30,16 +32,18 @@ $$
 
 ## 构建与核验
 
-使用 [lean-toolchain](lean-toolchain) 指定的 Lean **4.33.1**。克隆后在项目根目录执行以下命令。
+使用 [lean-toolchain](lean-toolchain) 指定的 Lean **4.33.1**。
 
 ```sh
+git clone https://github.com/Phyrion1343/WO-PTO-Lean.git
+cd WO-PTO-Lean
 lake exe cache get
 lake build
 lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-第一条命令用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA` 或 `lake build OneYTruth.OmegaPTO`。
+`lake exe cache get` 用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA` 或 `lake build OneYTruth.OmegaPTO`。
 
 ## 结论范围
 
