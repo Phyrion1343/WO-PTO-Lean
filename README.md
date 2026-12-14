@@ -2,26 +2,44 @@
 
 [简体中文](README.zh-CN.md) · [Combined theorems](OrdinalPTO.lean) · [Verification](verification/README.md)
 
-This project formalizes exact proof-theoretic ordinals in Lean 4. Each entry connects a generated notation system to a theory through the supremum of the order types of its provably well-ordered computable relations.
+This project uses Lean 4 to compare the order types of generated notation systems with the WO proof-theoretic ordinals of formal theories. The WO ordinal of a theory is the supremum of the order types of computable well-orders for which the theory proves the corresponding well-ordering sentence.
 
-The [comparison theorem](OrdinalPTO.lean#L33) places the generated orders in a single chain.
+The [comparison theorem](OrdinalPTO.lean#L33) and [finite Gap theorem](OrdinalPTO.lean#L45) give
 
 $$
 \operatorname{otp}(0\text{-Y}) = \operatorname{otp}(\mathrm{BMS})
 < \operatorname{otp}(\mathrm{TBMS})
 < \operatorname{otp}(1\text{-Y})
+< |G_1|_{\mathrm{WO}}
 < \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
 $$
 
-## Exact results
+## Finite thin Gap theories
 
-The current collection covers ordinary self-iterated TBMS, two calibrations of 1-Y, and weak-magma ω-Y without extraction.
+For every positive integer k, the WO ordinal of Gₖ is strictly below the order type of weak ω-Y. The supremum of these ordinals is
+
+$$
+\sup_{k\ge 1}|G_k|_{\mathrm{WO}}
+= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
+$$
+
+| Result | Lean theorem |
+| --- | --- |
+| The WO ordinal of G₁ strictly exceeds the order type of 1-Y | [`one_y_lt_G1`](OneYTruth/Gap/GOne.lean#L38) |
+| For each k ≥ 1, the WO ordinal of Gₖ is bounded by the rank of `[1,k+4]` and strictly below weak ω-Y | [`dimension_bounds`](OneYTruth/Gap/Conventions.lean#L73) |
+| The supremum over all positive finite dimensions equals the order type of weak ω-Y | [`positive_sup`](OneYTruth/Gap/Conventions.lean#L65) |
+
+Here 1-Y and weak ω-Y use the lexicographic orders of the standard generated expressions. Weak ω-Y uses exact integers and no extraction. The [first-order theories](OneYTruth/Gap/Original.lean#L25) include outer exhaustion. The [indexing convention](OneYTruth/Gap/Conventions.lean#L63) assigns `pto 0` to G₁. The supremum is taken over the theories separately.
+
+The [strict lower bound](OneYTruth/Gap/GOne.lean#L22) uses a well-order whose comparison program has no unbounded search. G₁ proves its WO sentence. The [proof guide](verification/Gap.md) explains the construction, the two directions of the supremum proof and the precise WO convention.
+
+## Exact results over arithmetic
 
 The [combined equality theorem](OrdinalPTO.lean#L16) and its [stronger WO convention](OrdinalPTO.lean#L24) use the same four external schemes. Each row gives the axioms added to the common base.
 
 | Generated order | Additional axioms | Lean theorem |
 | --- | --- | --- |
-| TBMS | Finite towers of reflection with static levels, one sentence for each positive depth | [`exact_wo_pto`](TBMS/PTO.lean#L19) |
+| Ordinary self-iterated TBMS | Finite towers of reflection with static levels, one sentence for each positive depth | [`exact_wo_pto`](TBMS/PTO.lean#L19) |
 | 1-Y | Root-indexed reflection pairs | [`oneY_pto`, first conjunct](OneYTruth/ACA.lean#L22) |
 | 1-Y | Geometric descent | [`oneY_pto`, second conjunct](OneYTruth/ACA.lean#L22) |
 | Weak ω-Y | Finite-band reflection over all finite key lengths | [`omega_exact`](OneYTruth/OmegaPTO.lean#L30) |
@@ -43,13 +61,13 @@ lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-`lake exe cache get` fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA` or `lake build OneYTruth.OmegaPTO`.
+`lake exe cache get` fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA`, `lake build OneYTruth.OmegaPTO` or `lake build OneYTruth.Gap`. See the [Gap checks](verification/Gap.md#verification) for separate replay commands.
 
-## What the equalities mean
+## Arithmetic WO conventions
 
 [WO-PTO](OneYTruth/PairPTO.lean#L95) is the supremum of the order types of genuine [computable well-orders](OneYTruth/PairPTO/Presentation.lean) for which the theory proves the WO sentence about the same program. The [base calculus](OneYTruth/ACA/Derived.lean#L19) is a two-sorted presentation of ACA₀ with program relation symbols. Its WO sentence expresses induction over sets. The [strong convention](OneYTruth/ACA/Strong.lean#L20) also requires internal proofs of total Boolean comparison and strict linearity.
 
-The schemes are indexed externally. The proofs establish equalities of suprema. Eliminating auxiliary true arithmetic can change the program while preserving a lower bound on its order type. The results do not assert a fixed-program equivalence in ACA₀ for every fragment, a formal conservativity translation to a different calculus, or an identification with Z₂ or Z₃.
+The arithmetic schemes are indexed externally. The proofs establish equalities of suprema. Eliminating auxiliary true arithmetic can change the program while preserving a lower bound on its order type. The results do not assert a fixed-program equivalence in ACA₀ for every fragment, a formal conservativity translation to a different calculus, or an identification with Z₂ or Z₃.
 
 ## Sources and credit
 

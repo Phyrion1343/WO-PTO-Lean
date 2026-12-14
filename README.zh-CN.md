@@ -2,26 +2,44 @@
 
 [English](README.md) · [统一定理](OrdinalPTO.lean) · [核验记录](verification/README.md)
 
-本仓库用 Lean 4 研究序数记号系统与形式理论之间的对应。每项精确等式都把一个生成序的序型与相应理论能证明良序的可计算关系的序型上确界联系起来。
+本仓库用 Lean 4 比较序数记号系统的生成序型与形式理论的 WO 证明论序数。一个理论的 WO 证明论序数，是该理论能证明相应良序句的所有实际可计算良序的序型上确界。
 
-[统一比较定理](OrdinalPTO.lean#L33) 直接使用各系统的生成序，得到
+由[统一比较定理](OrdinalPTO.lean#L33) 和[有限维 Gap 定理](OrdinalPTO.lean#L45) 得到
 
 $$
 \operatorname{otp}(0\text{-Y}) = \operatorname{otp}(\mathrm{BMS})
 < \operatorname{otp}(\mathrm{TBMS})
 < \operatorname{otp}(1\text{-Y})
+< |G_1|_{\mathrm{WO}}
 < \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
 $$
 
-## 精确等式
+## 有限维 Gap 理论（thin Gap）
 
-目前收录普通自迭代行高 TBMS、1-Y 的两种公理模式，以及无提取的弱岩浆 ω-Y。
+对每个正整数 k，Gₖ 的 WO 证明论序数都严格小于弱 ω-Y 的序型。对这些序数取上确界，恰好得到
+
+$$
+\sup_{k\ge 1}|G_k|_{\mathrm{WO}}
+= \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
+$$
+
+| 结论 | Lean 定理 |
+| --- | --- |
+| G₁ 的 WO 证明论序数严格大于 1-Y 的序型 | [`one_y_lt_G1`](OneYTruth/Gap/GOne.lean#L38) |
+| 对每个 k ≥ 1，Gₖ 的 WO 证明论序数至多为种子 `[1,k+4]` 的秩，且严格小于弱 ω-Y 的序型 | [`dimension_bounds`](OneYTruth/Gap/Conventions.lean#L73) |
+| 所有正整数维度的 WO 证明论序数的上确界等于弱 ω-Y 的序型 | [`positive_sup`](OneYTruth/Gap/Conventions.lean#L65) |
+
+这里的 1-Y 和弱 ω-Y 都取标准生成式的字典序。弱 ω-Y 采用精确整数运算，无提取。[一阶理论 Gₖ](OneYTruth/Gap/Original.lean#L25) 保留外层穷尽公理，按[代码中的编号约定](OneYTruth/Gap/Conventions.lean#L63)，`pto 0` 对应 G₁。上式先分别计算各个理论的 WO 证明论序数，再取上确界。
+
+[严格下界的证明](OneYTruth/Gap/GOne.lean#L22) 给出了一个序型严格超过 1-Y 的良序，其比较程序不含无界搜索，且 G₁ 能证明该程序对应的良序句。[证明导读](verification/Gap.md) 介绍了具体构造、上确界等式的两个方向及良序句的定义。
+
+## 算术基底上的精确等式
 
 [主定理](OrdinalPTO.lean#L16) 和[加强 WO 要求的版本](OrdinalPTO.lean#L24) 给出相同的四个等号。下表列出在共同基底上加入的外部公理模式。
 
 | 生成序 | 附加公理 | Lean 定理 |
 | --- | --- | --- |
-| [TBMS](docs/TBMS.zh-CN.md) | 静态级别正图反射塔，每个正整数深度各一条 | [`exact_wo_pto`](TBMS/PTO.lean#L19) |
+| [普通自迭代行高 TBMS](docs/TBMS.zh-CN.md) | 静态级别正图反射塔，每个正整数深度各一条 | [`exact_wo_pto`](TBMS/PTO.lean#L19) |
 | [1-Y](docs/1-Y.zh-CN.md) | 带根反射对 | [`oneY_pto` 的第一项](OneYTruth/ACA.lean#L22) |
 | [1-Y](docs/1-Y.zh-CN.md) | 几何下降 | [`oneY_pto` 的第二项](OneYTruth/ACA.lean#L22) |
 | [弱 ω-Y](docs/omega-Y.zh-CN.md) | 对所有有限键长取有限带反射公理的并 | [`omega_exact`](OneYTruth/OmegaPTO.lean#L30) |
@@ -43,9 +61,9 @@ lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-`lake exe cache get` 用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA` 或 `lake build OneYTruth.OmegaPTO`。
+`lake exe cache get` 用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA`、`lake build OneYTruth.OmegaPTO` 或 `lake build OneYTruth.Gap`。单独重放 Gap 证明的命令见[核验说明](verification/Gap.md#verification)。
 
-## 结论范围
+## 算术基底上的良序约定
 
 [WO-PTO](OneYTruth/PairPTO.lean#L95) 取[实际可计算良序](OneYTruth/PairPTO/Presentation.lean)的序型上确界，要求理论对同一程序编号的 WO 句子有有限推导。[基底](OneYTruth/ACA/Derived.lean#L19) 是带程序关系符号的双类 ACA₀，WO 句子表示对所有集合的超限归纳。[加强版本](OneYTruth/ACA/Strong.lean#L20) 还要求在理论内部证明比较程序总是返回布尔值，且定义严格线序。
 

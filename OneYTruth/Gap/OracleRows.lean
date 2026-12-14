@@ -1,0 +1,161 @@
+import OneYTruth.Gap.BoundedRequest
+
+/-!
+# Uniformity in the oracle of the row recursion
+
+The relation read by the reflection clause may vary with the input.
+Its only required operation is a uniformly bounded lookup of realized
+keys. The induction that constructs such a lookup is separate.
+-/
+namespace OmegaY.PTO.Gap.Thin.BoundedDef
+open OneY.PairPTO OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
+open Function Formula Reduct InternalHull TupleCode
+open _root_.OmegaY.PTO.Gap.Thin.Canonical
+open OmegaY.Keys (Key)
+variable {U X Y Z : Type} {V : ℕ → U → U → Prop} {Γ : Set (X → U)} {Δ : Set (Y → U)}
+    {k r : ℕ} {H : HeadData V} {A : Raw (Tests V)} {T : Fin r → U}
+    {R : X → InternalHull.Rel k r (Axis H)}
+
+open Def
+
+def Oracle (H : HeadData V) (Γ : Set (X → U)) (R : X → InternalHull.Rel k r (Axis H)) :=
+  ∀ {Y : Type} {Δ : Set (Y → U)} (π : Y → X), Map Δ Γ π → ∀ (j : Fin r)
+    {q : Y → Key k (Axis H)} {b c : Y → Axis H}, KeyVar H Δ q →
+    Point H Δ b → Point H Δ c → (∀ x, b x < a H) →
+    Def V Δ (fun x => R (π x) (InternalHull.Price j (q x)) (b x) (c x))
+
+namespace Oracle
+
+theorem comp (d : Oracle H Γ R) {π : Y → X} (m : Map Δ Γ π) : Oracle H Δ (R ∘ π) :=
+  fun _ l => d _ (m.trans l)
+
+variable [LinearOrder (Num V)] {n : X → Num V} {g : X → Old V}
+    {f : ∀ x, Tuple (n x) (Axis H)} {u : ∀ x, Ix (n x)}
+    {s : ∀ x, Form k (n x)} {b : X → Axis H}
+
+variable (ord : ∀ i j : Num V, i < j ↔ Mem V i.val j.val)
+    (P : PairGraph.Defines H A.pair) (D : PairGraph.Defines H (Digit A))
+    (rep : Oracle H Γ R)
+    {d : X → Num V} {q : X → Key k (Axis H)}
+
+include ord P D rep
+
+theorem ends (t : TupleVar H Γ n g f) (code : Term Γ (fun x => (d x).val))
+    (e : Point H Γ b) :
+    Def V Γ (fun x => ∀ (j : Fin r) (s : Form k (n x)) u,
+      (DiagramCode.decode A (n x) (d x)).ends j s u →
+        R x (InternalHull.Price j (value s (f x))) (f x u) (b x)) := by
+  refine finite H.height ?_
+  intro j
+  refine forms ord t.width H ?_
+  intro Z Θ π m s l
+  refine ix ord (m.term t.width) H ?_
+  intro W Λ ρ a y r
+  have bit := bit P D (s := fun z => s (ρ z)) (u := y) (v := fun _ => none)
+    j (a.term (m.term code)) (fun i => a.term (l i)) r (a.term (m.term t.width))
+  exact bit.imp (rep _ (m.trans a) j (((t.comp m).key (s := s) l).comp a)
+    ((t.comp (m.trans a)).atIndex (u := y) r) ((m.trans a).point e)
+    (fun z => TupleCode.below (t.coded _) _))
+
+theorem inner (t : TupleVar H Γ n g f) (code : Term Γ (fun x => (d x).val)) :
+    Def V Γ (fun x => ∀ (j : Fin r) (s : Form k (n x)) u v,
+      (DiagramCode.decode A (n x) (d x)).inner j s u v →
+        R x (InternalHull.Price j (value s (f x))) (f x u) (f x v)) := by
+  refine finite H.height ?_
+  intro j
+  refine forms ord t.width H ?_
+  intro Z Θ π m s l
+  refine ix ord (m.term t.width) H ?_
+  intro W Λ ρ a y r
+  refine ix ord (a.term (m.term t.width)) H ?_
+  intro E Ξ σ c v u
+  let z := m.trans (a.trans c)
+  have bit := bit P D (s := fun w => s (ρ (σ w))) (u := fun w => y (σ w))
+    (v := fun w => some (v w)) j (z.term code) (fun i => c.term (a.term (l i)))
+    (c.term r) u
+  exact bit.imp (rep _ z j (((t.comp m).key (s := s) l).comp (a.trans c))
+    ((t.comp z).atIndex (u := fun w => y (σ w)) (c.term r))
+    ((t.comp z).atIndex (u := v) u) (fun w => TupleCode.below (t.coded _) _))
+
+theorem holds (t : TupleVar H Γ n g f) (code : Term Γ (fun x => (d x).val))
+    (e : Point H Γ b) :
+    Def V Γ (fun x => Holds (TupleCode.language H (DiagramCode.Coded A)) (R x)
+      (DiagramCode.decode A (n x) (d x)) (f x) (b x)) := by
+  exact ((Def.mono ord t).and ((Def.low ord t e).and
+    ((inner ord P D rep t code).and (ends ord P D rep t code e)))).congr fun x =>
+      ⟨fun ⟨a,b,c,d⟩ => ⟨t.coded _,a,b,c,d⟩,fun h => ⟨h.mono,h.low,h.inner,h.ends⟩⟩
+
+theorem answer (t : TupleVar H Γ n g f) (code : Term Γ (fun x => (d x).val))
+    (e : Point H Γ b) :
+    Def V Γ (fun x => Answer (TupleCode.language H (DiagramCode.Coded A)) (R x)
+      (DiagramCode.decode A (n x) (d x)) (f x) (b x)) := by
+  have test : Def V Γ (fun x => ∃ y, Coded H (n x) y ∧
+      Holds (TupleCode.language H (DiagramCode.Coded A)) (R x)
+        (DiagramCode.decode A (n x) (d x)) y (b x) ∧ Freeze (b x) (f x) y) := by
+    refine some_tuple ord t.width ?_
+    intro Z Θ π m u y v
+    exact (holds ord P D (rep.comp m) v (m.term code) (m.point e)).and
+      (Def.freeze ord (t.comp m) (m.point e) v)
+  exact test.congr fun x => exists_congr fun y =>
+    ⟨fun l => l.2,fun l => ⟨l.1.code,l⟩⟩
+
+theorem failed (t : TupleVar H Γ n g f) (code : Term Γ (fun x => (d x).val))
+    (e : Point H Γ b) (j : Fin r) (w : KeyVar H Γ q)
+    {l : X → Axis H} (y : Point H Γ l) :
+    Def V Γ (fun x => Failed (TupleCode.language H (DiagramCode.Coded A)) (R x)
+      (b x) (InternalHull.Price j (q x)) (l x) (DiagramCode.decode A (n x) (d x)) (f x)) := by
+  exact ((holds ord P D rep t code e).and ((Def.below ord P D t code j w).and
+    (answer ord P D rep t code y).neg)).congr fun _ =>
+      (and_iff_right (DiagramCode.stored A _ _)).symm
+
+theorem hasFailure (e : Point H Γ b) (j : Fin r) (w : KeyVar H Γ q)
+    {l v : X → Axis H} (y : Point H Γ l) (u : Point H Γ v) :
+    Def V Γ (fun x => ∃ m : Num V, ∃ E f, Low f (v x) ∧
+      Failed (TupleCode.language H (DiagramCode.Coded A)) (R x)
+        (b x) (InternalHull.Price j (q x)) (l x) (n := m) E f) := by
+  have h : Def V Γ (fun x => ∃ m d : Num V, ∃ f, Coded H m f ∧ Low f (v x) ∧
+      Failed (TupleCode.language H (DiagramCode.Coded A)) (R x)
+        (b x) (InternalHull.Price j (q x)) (l x) (DiagramCode.decode A m d) f) := by
+    refine existsNum H ?_
+    intro Z Θ π t m a
+    refine existsNum H ?_
+    intro W Λ ρ z d c
+    refine some_tuple ord (z.term a) ?_
+    intro E Φ σ o g f r
+    let p := t.trans (z.trans o)
+    exact (Def.low ord r (p.point u)).and
+      (failed ord P D (rep.comp p) r (o.term c) (p.point e) j (w.comp p) (p.point y))
+  apply h.congr
+  intro x
+  constructor
+  · rintro ⟨m,d,f,_,l,h⟩
+    exact ⟨m,_,f,l,h⟩
+  rintro ⟨m,E,f,l,h⟩
+  obtain ⟨d,rfl⟩ := (DiagramCode.enumeration A m E).mp h.1
+  exact ⟨m,d,f,h.2.1.code,l,h⟩
+
+theorem request (e : Point H Γ b) (j : Fin r) (w : KeyVar H Γ q)
+    {l : X → Axis H} (y : Point H Γ l) :
+    Def V Γ (fun x => InternalHull.Request (TupleCode.language H (DiagramCode.Coded A)) (R x)
+        (InternalHull.Price j (q x)) (l x) (b x)) := by
+  apply (hasFailure ord P D rep e j w y e).neg.congr
+  intro x
+  constructor
+  · intro h
+    by_contra a
+    obtain ⟨m,E,f,k⟩ := InternalHull.failure a
+    exact h ⟨m,E,f,k.2.1.low,k⟩
+  rintro req ⟨m,E,f,_,ok,holds,sub,bad⟩
+  exact bad (req m E ok f holds sub)
+
+theorem clause (e : Point H Γ b) (j : Fin r) (w : KeyVar H Γ q)
+    {l : X → Axis H} (y : Point H Γ l) :
+    Def V Γ (fun x => l x < b x ∧ PTO.Fits (q x) (l x) ∧
+      InternalHull.Request (TupleCode.language H (DiagramCode.Coded A)) (R x)
+        (InternalHull.Price j (q x)) (l x) (b x)) :=
+  (Eval.axis_lt y e).and ((Def.fits w y).and (request ord P D rep e j w y))
+
+
+end Oracle
+#print axioms Oracle.clause
+end OmegaY.PTO.Gap.Thin.BoundedDef

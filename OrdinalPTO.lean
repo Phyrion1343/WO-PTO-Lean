@@ -1,12 +1,12 @@
 import TBMS.PTO
 import OneYTruth.ACA
 import OneYTruth.OmegaPTO
+import OneYTruth.Gap
 
 /-!
-# WO proof-theoretic ordinals of TBMS, 1-Y and weak-magma ω-Y
-
-All schemes are external families of sentences. The orders being
-measured are the generated orders in the respective source modules.
+# WO proof-theoretic ordinals
+The arithmetic schemes and the finite thin Gap theories are compared
+with the generated orders in the respective source modules.
 -/
 namespace OrdinalPTO
 open Ordinal OneY.PairPTO OneY.PairPTO.Calibration
@@ -39,11 +39,21 @@ theorem comparison :
     TBMS.PTO.bms_tbms_oneY.2,
     OmegaY.PTO.rank_calibration.2.symm.trans_lt (OmegaY.PTO.rho_lt (OmegaY.PTO.root 2))⟩
 
+open OmegaY.PTO.Gap.Original in
+/-- Each positive dimension is strictly below weak ω-Y. Their WO ordinals
+have supremum weak ω-Y, and dimension one already exceeds 1-Y. -/
+theorem gap_ordinals :
+    type OneY.Numeric.GeneratedLt < G 1 (by decide) ∧
+    (∀ k : ℕ, ∀ p : 0 < k, G k p < OmegaY.PTO.omegaType) ∧
+    (⨆ k : {k : ℕ // 0 < k}, G k.val k.property) = OmegaY.PTO.omegaType :=
+  ⟨one_y_lt_G1, fun k p => (dimension_bounds k p).2, positive_sup⟩
+
 end OrdinalPTO
 
 #print axioms OrdinalPTO.exact_ordinals
 #print axioms OrdinalPTO.exact_ordinals_strong
 #print axioms OrdinalPTO.comparison
+#print axioms OrdinalPTO.gap_ordinals
 #print axioms TBMS.PTO.finite_sup
 #print axioms OneY.PairPTO.ACA.Second.strict_below
 #print axioms OmegaY.PTO.descendants_exact
