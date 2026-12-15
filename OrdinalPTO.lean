@@ -2,7 +2,7 @@ import TBMS.PTO
 import OneYTruth.ACA
 import OneYTruth.OmegaPTO
 import OneYTruth.Gap
-
+import OneYTruth.BareGap
 /-!
 # WO proof-theoretic ordinals
 The arithmetic schemes and the finite thin Gap theories are compared
@@ -48,12 +48,23 @@ theorem gap_ordinals :
     (⨆ k : {k : ℕ // 0 < k}, G k.val k.property) = OmegaY.PTO.omegaType :=
   ⟨one_y_lt_G1, fun k p => (dimension_bounds k p).2, positive_sup⟩
 
+open OmegaY.PTO.Gap.Thin.Bare in
+/-- The positive finite bare cutoffs have exactly the ranks of
+the seeds [1,n+2]. Their supremum is the whole generated 1-Y order. -/
+theorem bare_gap_ordinals :
+    (∀ n : ℕ, 0 < n → (seedWord (n+1)).val.values = [1,n+2] ∧
+      pto (minus n) = OneY.PairPTO.rho (seedWord (n+1)) ∧ pto (plus n) = OneY.PairPTO.rho (seedWord (n+1))) ∧
+    (⨆ k : ℕ, pto (minus (k+1))) = type OneY.Numeric.GeneratedLt ∧
+    (⨆ k : ℕ, pto (plus (k+1))) = type OneY.Numeric.GeneratedLt :=
+  ⟨fun _ h => bare_cutoff h, finite_sup⟩
+
 end OrdinalPTO
 
 #print axioms OrdinalPTO.exact_ordinals
 #print axioms OrdinalPTO.exact_ordinals_strong
 #print axioms OrdinalPTO.comparison
 #print axioms OrdinalPTO.gap_ordinals
+#print axioms OrdinalPTO.bare_gap_ordinals
 #print axioms TBMS.PTO.finite_sup
 #print axioms OneY.PairPTO.ACA.Second.strict_below
 #print axioms OmegaY.PTO.descendants_exact

@@ -6,7 +6,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 
 namespace Tower
@@ -15,7 +14,7 @@ variable {A : SetTree.Arithmetic B.test B.sets}
 open scoped Classical
 noncomputable section
 open Thin Reduct
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 
 namespace HeadClass
 variable (L : HeadClass B A)

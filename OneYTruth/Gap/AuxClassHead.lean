@@ -7,7 +7,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 
 namespace Tower
@@ -72,12 +71,12 @@ theorem tag (o : U B A) (x : Subtype L.M) :
     part (V L.carrier o) 7 (L.copy o x) (L.copy o x) → restriction L.M 7 x x :=
   fun e => Sum.inl.inj e
 
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 
-theorem ordClass (h : Good B S) : Class (B:=B) (fun z => L.M z ∧ Head.Ord (SetTree.V A) z) :=
+theorem ordClass (h : Plain B) : Class (B:=B) (fun z => L.M z ∧ Head.Ord (SetTree.V A) z) :=
   fun t => (L.formula t).and (arithmetic h t.ordinal)
 
-def height (h : Good B S) : U B A := (classObj (L.ordClass h)).choose
+def height (h : Plain B) : U B A := (classObj (L.ordClass h)).choose
 
 theorem ordinals (z : U B A) : mem z (L.height h) ↔
     mem z L.carrier ∧ Head.Ord (V L.carrier (L.height h)) z := by
@@ -88,7 +87,7 @@ theorem ordinals (z : U B A) : mem z (L.height h) ↔
   rintro ⟨⟨x,b,rfl⟩,e⟩
   exact ⟨x,⟨b,(ord_ground _ _ _).mp e⟩,rfl⟩
 
-abbrev rel (h : Good B S) := V L.carrier (L.height h)
+abbrev rel (h : Plain B) := V L.carrier (L.height h)
 
 def head : HeadData (L.rel h) where
   base := basic _ _ h

@@ -8,7 +8,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 open Thin Reduct
 open SetTree (Obj Expr)
@@ -67,7 +66,7 @@ theorem pair {x y z : Old V} (p : Graph.Pair (part V) z x y) :
   obtain ⟨s,d,a,b,c⟩ := p
   exact SetTree.pair_iff.mp ⟨_,_,G.double a,G.double b,G.double c⟩
 
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 include h
 theorem ex {P : X → Old V → Prop}
     (d : ∀ {Y : Type} {Δ : Ctx N R O Y} (π : Y → X), Map Δ Γ π →

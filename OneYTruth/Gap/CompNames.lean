@@ -59,7 +59,7 @@ theorem Store.write (f : X → X) (v : Store K r m X) (s : Kind) (i : ℕ)
     map f (put v s i a) = put (map f v) s i (next f s a) := by
   cases s <;> simp only [map,put,next,Ren.act,ren,id_eq,comp_update] at *
 
-variable [LinearOrder X] {sep : X} {W : Bands (K+1) k X}
+variable [LinearOrder X] {sep : X} {arity : ℕ} {W : Bands arity k X}
   {w u : World L X sep} {a b c x y : X} {v : Store K r m X}
 
 def Real.live (w : World L X sep) (b : X) : Real K r m X → Prop

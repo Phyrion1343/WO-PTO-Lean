@@ -7,7 +7,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 open SetTree (Obj Expr node mem)
 variable {A : SetTree.Arithmetic B.test B.sets}
@@ -21,7 +20,7 @@ structure Enumeration (B : Frame K r m N R O) (A : SetTree.Arithmetic B.test B.s
   down : ∀ {i x y}, read i x → mem y x → ∃ j, read j y
 
 namespace Enumeration
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 variable (C : Enumeration B A)
 
 def edge (i j : N) := ∃ x y, C.read i x ∧ C.read j y ∧ mem x y

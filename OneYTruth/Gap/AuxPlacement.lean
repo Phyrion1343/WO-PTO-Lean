@@ -5,7 +5,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 open Thin Reduct
 open SetTree (Obj Expr)
@@ -15,7 +14,7 @@ variable {U : Type} {V : ℕ → U → U → Prop} {H : HeadData V}
 
 namespace Copy
 variable (G : Copy H B A)
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 
 include G h
 theorem matrix {p : Formula} (m : Matrix false p)

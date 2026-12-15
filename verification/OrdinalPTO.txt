@@ -2,6 +2,7 @@
 'OrdinalPTO.exact_ordinals_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OrdinalPTO.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OrdinalPTO.gap_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalPTO.bare_gap_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TBMS.PTO.finite_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneY.PairPTO.ACA.Second.strict_below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OmegaY.PTO.descendants_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

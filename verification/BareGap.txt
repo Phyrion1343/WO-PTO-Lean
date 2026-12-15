@@ -1,0 +1,7 @@
+'OmegaY.PTO.Gap.Thin.Bare.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaY.PTO.Gap.Thin.Bare.global_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaY.PTO.Gap.Thin.Bare.integer_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaY.PTO.Gap.Thin.Bare.bare_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaY.PTO.Gap.Thin.Bare.strict_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaY.PTO.Gap.Thin.Bare.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaY.PTO.Gap.Thin.Bare.finite_sup' depends on axioms: [propext, Classical.choice, Quot.sound]

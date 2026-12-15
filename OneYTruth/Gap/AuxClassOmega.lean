@@ -6,7 +6,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 
 namespace Tower
@@ -36,7 +35,7 @@ theorem numbers (z : U B A) : mem z (.inl (SetTree.omega A)) ↔ ∃ i, z = nat 
   | inl z => simpa [nat,mem,base,eq_comm] using SetTree.numbers A z
   | inr t => simp [nat,mem,kids]
 
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 include h
 omit [Nonempty R] in
 theorem least : Head.Omega (V a o) (.inl (SetTree.omega A)) := by

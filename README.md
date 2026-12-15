@@ -14,6 +14,20 @@ $$
 < \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
 $$
 
+## Integer points of 1-Y
+
+Let $a$ be the ordinal height of the distinguished old model. For each positive integer $n$, set $c=a\cdot n$. The [integer-point theorem](OneYTruth/BareGap/Exact.lean#L31) identifies two WO ordinals with the rank of the **individual** 1-Y expression $[1,n+2]$.
+
+$$
+|N_n^-|_{\mathrm{WO}}=|N_n^+|_{\mathrm{WO}}
+=\rho_{1\text{-Y}}([1,n+2]),\qquad
+\sup_{n\ge 1}|N_n^+|_{\mathrm{WO}}=\operatorname{otp}(1\text{-Y}).
+$$
+
+The global theory $N_n^+$ has the set $D_c$ and a history with satisfaction tables at all levels strictly below $c$. The shorthand “$a\cdot n+1$” refers to the availability of $D_c$. There is no requirement for a truth table at $c$. The local theory $N_n^-$ uses shorter histories and reduces to the base theory for one block. The ranks for one, two and three blocks are those of `[1,3]`, `[1,4]` and `[1,5]` in **1-Y**.
+
+See the [combined theorem](OrdinalPTO.lean#L54) and [proof guide](verification/BareGap.md) for the cutoff convention, both bounds and verification commands.
+
 ## Finite thin Gap theories
 
 For every positive integer k, the WO ordinal of Gₖ is strictly below the order type of weak ω-Y. The supremum of these ordinals is
@@ -61,7 +75,7 @@ lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-`lake exe cache get` fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA`, `lake build OneYTruth.OmegaPTO` or `lake build OneYTruth.Gap`. See the [Gap checks](verification/Gap.md#verification) for separate replay commands.
+`lake exe cache get` fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA`, `lake build OneYTruth.OmegaPTO`, `lake build OneYTruth.Gap` or `lake build OneYTruth.BareGap`. See the [Gap checks](verification/Gap.md#verification) for separate replay commands.
 
 ## Arithmetic WO conventions
 

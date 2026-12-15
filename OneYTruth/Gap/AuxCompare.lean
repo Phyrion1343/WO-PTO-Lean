@@ -8,7 +8,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 open Nat.Partrec (Code)
 namespace Compare
@@ -62,7 +61,7 @@ theorem pair_def (i : Term Γ.num u) (j : Term Γ.num v) (k : Term Γ.num w) :
   rw [← l,C.raw.left_pair,C.raw.right_pair]
   exact ⟨rfl,rfl⟩
 
-variable [Nonempty N] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty O] [LinearOrder O] (h : Plain B)
 
 omit [Nonempty O] [LinearOrder O] in
 theorem paired (c : Code) (i : Term Γ.num u) (j : Term Γ.num v) (k : Term Γ.num w) :

@@ -6,7 +6,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 open Nat.Partrec (Code)
 namespace Compare
@@ -16,7 +15,7 @@ variable {M : Type} {W : ℕ → M → M → Prop}
 
 namespace Other
 variable (C : Other B W) (A : SetTree.Arithmetic B.test B.sets)
-  [Nonempty N] [Nonempty O] [LinearOrder O] (h : Good B S)
+  [Nonempty N] [Nonempty O] [LinearOrder O] (h : Plain B)
 include h
 
 theorem rec_eq (c d : Code)

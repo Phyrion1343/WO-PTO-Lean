@@ -6,14 +6,13 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 variable {Γ : Ctx N R O X} {Δ : Ctx N R O Y} {Θ : Ctx N R O Z}
   {π : Y → X} {ρ : Z → Y} {P Q : X → Prop}
 
 open SetTree (Expr Obj Point Visible elem mem node)
 variable {A : SetTree.Arithmetic B.test B.sets} [Nonempty N] [Nonempty R] [Nonempty O]
-  [LinearOrder O] (h : Good B S)
+  [LinearOrder O] (h : Plain B)
 
 abbrev Object (Γ : Ctx N R O X) (f : X → Obj A) := Expr (ground B Γ) f
 

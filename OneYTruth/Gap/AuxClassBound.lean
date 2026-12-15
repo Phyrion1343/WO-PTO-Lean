@@ -7,7 +7,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 
 namespace Tower
@@ -32,7 +31,7 @@ theorem Known.comp (p : Known Γ u) (m : Map Δ Γ π) : Known Δ (u ∘ π) := 
   · exact .inl ⟨_,d.comp (m.ground B),rfl⟩
   exact .inr ⟨t,rfl⟩
 
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 
 omit [LinearOrder O] in
 theorem constant (P : Prop) : Def B Γ (fun _ => P) := by

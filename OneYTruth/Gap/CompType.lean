@@ -70,7 +70,7 @@ theorem bit_map (p : Prop) : (bit (K:=K) (r:=r) (m:=m) (X:=X) p).map f = bit p :
   split <;> rfl
 end Tag
 
-variable [LinearOrder X] {sep : X} {W : Bands (K+1) k X}
+variable [LinearOrder X] {sep : X} {arity : ℕ} {W : Bands arity k X}
   {w u : World L X sep} {b c x : X} {v : Store K r m X}
 
 def Mode.ok (M : Mode K r X) (i : Fin r) (u : Keys K X) :=

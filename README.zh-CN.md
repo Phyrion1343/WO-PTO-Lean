@@ -14,6 +14,20 @@ $$
 < \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
 $$
 
+## 1-Y 的整数点
+
+设 $a$ 为指定旧模型的序数高度。对每个正整数 $n$，令 $c=a\cdot n$。[整数点定理](OneYTruth/BareGap/Exact.lean#L31) 给出两个理论的 WO 证明论序数，精确到**每个** 1-Y 表达式 $[1,n+2]$ 的秩。
+
+$$
+|N_n^-|_{\mathrm{WO}}=|N_n^+|_{\mathrm{WO}}
+=\rho_{1\text{-Y}}([1,n+2]),\qquad
+\sup_{n\ge 1}|N_n^+|_{\mathrm{WO}}=\operatorname{otp}(1\text{-Y}).
+$$
+
+全局版 $N_n^+$ 要求能取到集合 $D_c$，并且在每个 $i<c$ 的层上都有满足表。简写中的“$a\cdot n+1$”表示能取到 $D_c$ 这一层，无需在 $c$ 处再给出满足表，也没有对证明论序数取后继。局部版 $N_n^-$ 只要求较短的历史，单块时就是基底理论。取一、二、三块时，依次对应 **1-Y** 中 `[1,3]`、`[1,4]`、`[1,5]` 的秩。
+
+参见[统一定理](OrdinalPTO.lean#L54) 和[证明导读](verification/BareGap.md)，其中列出了截止约定、上下界和核验命令。
+
 ## 有限维 Gap 理论（thin Gap）
 
 对每个正整数 k，Gₖ 的 WO 证明论序数都严格小于弱 ω-Y 的序型。对这些序数取上确界，恰好得到
@@ -61,7 +75,7 @@ lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-`lake exe cache get` 用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA`、`lake build OneYTruth.OmegaPTO` 或 `lake build OneYTruth.Gap`。单独重放 Gap 证明的命令见[核验说明](verification/Gap.md#verification)。
+`lake exe cache get` 用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA`、`lake build OneYTruth.OmegaPTO`、`lake build OneYTruth.Gap` 或 `lake build OneYTruth.BareGap`。单独重放 Gap 证明的命令见[核验说明](verification/Gap.md#verification)。
 
 ## 算术基底上的良序约定
 

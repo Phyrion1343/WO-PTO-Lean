@@ -7,7 +7,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 open Thin Reduct
 open SetTree (Obj Expr)
@@ -30,7 +29,7 @@ def Copy.move (c : Copy H B A) (e : Old V ≃ Old T)
   range := by rw [e.symm.surjective.range_comp]; exact c.range
 
 namespace Tower.HeadClass
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 
 variable (L : HeadClass B A)
 noncomputable def inside : Copy (L.head h) B A where

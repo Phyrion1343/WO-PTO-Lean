@@ -5,7 +5,6 @@ namespace OmegaY.PTO.Gap.Aux
 open Function OneY.PairPTO OneY.PairPTO.Calibration OneY.PairPTO.ACA OneY.PairPTO.ACA.Second
 open SetTree (Term interlace along lift)
 variable {K r m : ℕ} {N R O X Y Z : Type} {B : Frame K r m N R O}
-  {S : Signature K r m}
 
 
 namespace Tower
@@ -25,7 +24,7 @@ def V (a o : U B A) (i : ℕ) (x y : U B A) : Prop :=
   | 9 => mem x a
   | _ => False
 
-variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Good B S)
+variable [Nonempty N] [Nonempty R] [Nonempty O] [LinearOrder O] (h : Plain B)
 variable {Γ : Ctx N R O X} (a o : U B A)
 
 include h
