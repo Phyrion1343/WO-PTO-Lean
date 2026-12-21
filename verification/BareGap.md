@@ -1,6 +1,6 @@
 # Finite bare cutoffs and the integer points of 1-Y
 
-[Combined statement](../OrdinalPTO.lean#L54) · [Lean entry](../OneYTruth/BareGap.lean) · [Axiom reports](BareGap.txt)
+[Combined statement](../OrdinalPTO.lean#L55) · [Lean entry](../OneYTruth/BareGap.lean) · [Axiom reports](BareGap.txt)
 
 For a positive external integer $n$, let $d_{n+2}$ denote the order type of the strict initial segment below $[1,n+2]$ in the generated lexicographic **1-Y** order. The Lean [definition of rank](../OneYTruth/PairPTO/ActualOrdinal.lean#L21) uses `Ordinal.typein`. In particular, `seedWord (n+1)` has values `[1,n+2]`.
 

@@ -4,7 +4,7 @@
 
 本仓库用 Lean 4 比较序数记号系统的生成序型与形式理论的 WO 证明论序数。一个理论的 WO 证明论序数，是该理论能证明相应良序句的所有实际可计算良序的序型上确界。
 
-由[统一比较定理](OrdinalPTO.lean#L33) 和[有限维 Gap 定理](OrdinalPTO.lean#L45) 得到
+由[统一比较定理](OrdinalPTO.lean#L34) 和[有限维 Gap 定理](OrdinalPTO.lean#L46) 得到
 
 $$
 \operatorname{otp}(0\text{-Y}) = \operatorname{otp}(\mathrm{BMS})
@@ -13,6 +13,19 @@ $$
 < |G_1|_{\mathrm{WO}}
 < \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
 $$
+
+## 弱 Π²₀-TR₀ 在 1-Y 中的位置
+
+[精确等式](OneYTruth/WeakTR.lean#L44)把弱 Π²₀-TR₀ 的 WO 证明论序数定位到一个具体的 1-Y 标准式。含实数全局良序公理的 $W$ 和去掉这条公理的 $W^-$ 都得到同一个秩。
+
+$$
+|W|_{\mathrm{WO}}=|W^-|_{\mathrm{WO}}
+=\rho_{1\text{-Y}}([1,3,4,2,5,8,10,4,9,14,17,10]).
+$$
+
+[这里的弱递归](OneYTruth/WeakTR/Source.lean#L73)以实数编码的自然数子集上的良序为指标，每阶段产生一个实数类。阶段公式允许数和实数量词，可以使用已有类作为参数，不含类量词。
+
+[上界](OneYTruth/WeakTR.lean#L16)表明，每个可证良序的程序所定义的序型都严格小于某个基本列项的秩。[下界](OneYTruth/WeakTR.lean#L30)表明，对每个外部固定的基本列下标，都有一个可证良序的程序，其序型严格超过对应项的秩。详见[证明导读](verification/WeakTR.md)和[公理检查](verification/WeakTR.txt)。
 
 ## 1-Y 的整数点
 
@@ -26,7 +39,7 @@ $$
 
 全局版 $N_n^+$ 要求能取到集合 $D_c$，并且在每个 $i<c$ 的层上都有满足表。简写中的“$a\cdot n+1$”表示能取到 $D_c$ 这一层，无需在 $c$ 处再给出满足表，也没有对证明论序数取后继。局部版 $N_n^-$ 只要求较短的历史，单块时就是基底理论。取一、二、三块时，依次对应 **1-Y** 中 `[1,3]`、`[1,4]`、`[1,5]` 的秩。
 
-参见[统一定理](OrdinalPTO.lean#L54) 和[证明导读](verification/BareGap.md)，其中列出了截止约定、上下界和核验命令。
+参见[统一定理](OrdinalPTO.lean#L55) 和[证明导读](verification/BareGap.md)，其中列出了截止约定、上下界和核验命令。
 
 ## 有限维 Gap 理论（thin Gap）
 
@@ -49,7 +62,7 @@ $$
 
 ## 算术基底上的精确等式
 
-[主定理](OrdinalPTO.lean#L16) 和[加强 WO 要求的版本](OrdinalPTO.lean#L24) 给出相同的四个等号。下表列出在共同基底上加入的外部公理模式。
+[主定理](OrdinalPTO.lean#L17) 和[加强 WO 要求的版本](OrdinalPTO.lean#L25) 给出相同的四个等号。下表列出在共同基底上加入的外部公理模式。
 
 | 生成序 | 附加公理 | Lean 定理 |
 | --- | --- | --- |
@@ -75,7 +88,7 @@ lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-`lake exe cache get` 用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA`、`lake build OneYTruth.OmegaPTO`、`lake build OneYTruth.Gap` 或 `lake build OneYTruth.BareGap`。单独重放 Gap 证明的命令见[核验说明](verification/Gap.md#verification)。
+`lake exe cache get` 用于获取 Mathlib 缓存，可选。首次构建需要联网获取锁定版本的外部依赖。项目自身的源码已经合并，无需在同级目录放置其他仓库。单独构建时可选用 `lake build TBMS.PTO`、`lake build OneYTruth.ACA`、`lake build OneYTruth.OmegaPTO`、`lake build OneYTruth.Gap`、`lake build OneYTruth.BareGap` 或 `lake build OneYTruth.WeakTR`。单独重放 Gap 证明的命令见[核验说明](verification/Gap.md#verification)。
 
 ## 算术基底上的良序约定
 

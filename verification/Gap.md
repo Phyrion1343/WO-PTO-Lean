@@ -11,7 +11,7 @@ dimensions. The order on the right is the lexicographic order of the
 standard generated expressions in the exact-integer, weak-magma version
 without extraction. See [Native.lean](../OneYTruth/OmegaPTO/Native.lean#L10).
 The comparison has no additional mathematical hypotheses. The
-[combined theorem](../OrdinalPTO.lean#L45) also gives the strict lower
+[combined theorem](../OrdinalPTO.lean#L46) also gives the strict lower
 bound in dimension one and the upper bounds in all positive dimensions.
 
 | Lean result in `OmegaY.PTO.Gap.Original` | Meaning |

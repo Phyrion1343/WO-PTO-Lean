@@ -1,0 +1,14 @@
+'OneY.WeakTR.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.WeakTR.point_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.WeakTR.Source.same_proofs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.WeakTR.full_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.WeakTR.Source.Inner.Countable.Play.Ports.Segments.Forest.Packets.Actual.all_stops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneY.WeakTR.Source.Inner.Countable.Play.Ports.Segments.Forest.Packets.Actual.lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneY.WeakTR.proof_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.WeakTR.cofinal_proofs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.WeakTR.exact_pto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneY.WeakTR.theta_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

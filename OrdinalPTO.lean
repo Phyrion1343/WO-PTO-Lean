@@ -3,9 +3,10 @@ import OneYTruth.ACA
 import OneYTruth.OmegaPTO
 import OneYTruth.Gap
 import OneYTruth.BareGap
+import OneYTruth.WeakTR
 /-!
 # WO proof-theoretic ordinals
-The arithmetic schemes and the finite thin Gap theories are compared
+Arithmetic schemes, finite thin Gap theories and weak Π²₀-TR₀ are compared
 with the generated orders in the respective source modules.
 -/
 namespace OrdinalPTO
@@ -58,6 +59,14 @@ theorem bare_gap_ordinals :
     (⨆ k : ℕ, pto (plus (k+1))) = type OneY.Numeric.GeneratedLt :=
   ⟨fun _ h => bare_cutoff h, finite_sup⟩
 
+open OneY.WeakTR in
+/-- Weak Π²₀-TR₀ with and without a global well-order of the reals. -/
+theorem weak_tr_ordinals :
+    point.val.values = [1,3,4,2,5,8,10,4,9,14,17,10] ∧
+    OneY.WeakTR.Source.pto true = OneY.PairPTO.rho point ∧
+    OneY.WeakTR.Source.pto false = OneY.PairPTO.rho point :=
+  theta_exact
+
 end OrdinalPTO
 
 #print axioms OrdinalPTO.exact_ordinals
@@ -65,6 +74,7 @@ end OrdinalPTO
 #print axioms OrdinalPTO.comparison
 #print axioms OrdinalPTO.gap_ordinals
 #print axioms OrdinalPTO.bare_gap_ordinals
+#print axioms OrdinalPTO.weak_tr_ordinals
 #print axioms TBMS.PTO.finite_sup
 #print axioms OneY.PairPTO.ACA.Second.strict_below
 #print axioms OmegaY.PTO.descendants_exact

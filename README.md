@@ -4,7 +4,7 @@
 
 This project uses Lean 4 to compare the order types of generated notation systems with the WO proof-theoretic ordinals of formal theories. The WO ordinal of a theory is the supremum of the order types of computable well-orders for which the theory proves the corresponding well-ordering sentence.
 
-The [comparison theorem](OrdinalPTO.lean#L33) and [finite Gap theorem](OrdinalPTO.lean#L45) give
+The [comparison theorem](OrdinalPTO.lean#L34) and [finite Gap theorem](OrdinalPTO.lean#L46) give
 
 $$
 \operatorname{otp}(0\text{-Y}) = \operatorname{otp}(\mathrm{BMS})
@@ -13,6 +13,19 @@ $$
 < |G_1|_{\mathrm{WO}}
 < \operatorname{otp}(\omega\text{-Y}_{\mathrm{weak}}).
 $$
+
+## Weak Π²₀-TR₀ in 1-Y
+
+The [exact theorem](OneYTruth/WeakTR.lean#L44) identifies the WO ordinal of weak Π²₀-TR₀ with the rank of a single generated 1-Y expression. The result holds with and without a global well-order of the reals.
+
+$$
+|W|_{\mathrm{WO}}=|W^-|_{\mathrm{WO}}
+=\rho_{1\text{-Y}}([1,3,4,2,5,8,10,4,9,14,17,10]).
+$$
+
+In [these two theories](OneYTruth/WeakTR/Source.lean#L100), a real codes a well-order on a subset of the natural numbers. Each recursion stage produces a class of reals. Stage formulas may quantify over numbers and reals and use existing class parameters. They have no class quantifiers.
+
+The [upper bound](OneYTruth/WeakTR.lean#L16) places the order type of each provable well-order strictly below the rank of some term of the fundamental sequence. The [lower bound](OneYTruth/WeakTR.lean#L30) gives, for each fixed external index, a provable well-order of type strictly above the rank of that term. See the [proof guide](verification/WeakTR.md) and [axiom checks](verification/WeakTR.txt).
 
 ## Integer points of 1-Y
 
@@ -26,7 +39,7 @@ $$
 
 The global theory $N_n^+$ has the set $D_c$ and a history with satisfaction tables at all levels strictly below $c$. The shorthand “$a\cdot n+1$” refers to the availability of $D_c$. There is no requirement for a truth table at $c$. The local theory $N_n^-$ uses shorter histories and reduces to the base theory for one block. The ranks for one, two and three blocks are those of `[1,3]`, `[1,4]` and `[1,5]` in **1-Y**.
 
-See the [combined theorem](OrdinalPTO.lean#L54) and [proof guide](verification/BareGap.md) for the cutoff convention, both bounds and verification commands.
+See the [combined theorem](OrdinalPTO.lean#L55) and [proof guide](verification/BareGap.md) for the cutoff convention, both bounds and verification commands.
 
 ## Finite thin Gap theories
 
@@ -49,7 +62,7 @@ The [strict lower bound](OneYTruth/Gap/GOne.lean#L22) uses a well-order whose co
 
 ## Exact results over arithmetic
 
-The [combined equality theorem](OrdinalPTO.lean#L16) and its [stronger WO convention](OrdinalPTO.lean#L24) use the same four external schemes. Each row gives the axioms added to the common base.
+The [combined equality theorem](OrdinalPTO.lean#L17) and its [stronger WO convention](OrdinalPTO.lean#L25) use the same four external schemes. Each row gives the axioms added to the common base.
 
 | Generated order | Additional axioms | Lean theorem |
 | --- | --- | --- |
@@ -75,7 +88,7 @@ lake env lean OrdinalPTO.lean
 lake env lean --run Replay.lean --local OrdinalPTO
 ```
 
-`lake exe cache get` fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA`, `lake build OneYTruth.OmegaPTO`, `lake build OneYTruth.Gap` or `lake build OneYTruth.BareGap`. See the [Gap checks](verification/Gap.md#verification) for separate replay commands.
+`lake exe cache get` fetches the optional Mathlib cache. The first build needs network access for the pinned dependencies. The repository contains all project-specific modules used by the combined entry point. No sibling checkout is required. To build just one entry, use `lake build TBMS.PTO`, `lake build OneYTruth.ACA`, `lake build OneYTruth.OmegaPTO`, `lake build OneYTruth.Gap`, `lake build OneYTruth.BareGap` or `lake build OneYTruth.WeakTR`. See the [Gap checks](verification/Gap.md#verification) for separate replay commands.
 
 ## Arithmetic WO conventions
 
